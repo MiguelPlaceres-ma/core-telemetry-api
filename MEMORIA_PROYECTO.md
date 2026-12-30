@@ -64,4 +64,3 @@ El proyecto se estructuró siguiendo una estrategia de **GitHub Flow** con rama 
 Una vez ejecutado el despliegue manual, la instancia en Azure Container Apps se validó mediante:
 1. Consulta al endpoint de observabilidad `GET /health`, confirmando respuesta HTTP `200 OK` con estado `"healthy"`.
 2. Envío de cargas de prueba `POST /api/v1/telemetry` verificando el cálculo de eficiencia y la consulta agregada en `GET /api/v1/telemetry/summary`.
-```[cite: 1, 3, 4, 5, 6]
