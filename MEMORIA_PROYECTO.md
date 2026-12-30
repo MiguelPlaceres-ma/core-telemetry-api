@@ -24,29 +24,29 @@ El proyecto se estructuró siguiendo una estrategia de **GitHub Flow** con rama 
 ### Miguel Jose Placeres Malave
 * **Diseño de la Arquitectura de Software:** Separación de responsabilidades en capas (`config.py`, `models.py`, `service.py`, `main.py`).
 * **Desarrollo de Lógica de Negocio y Contratos:** Implementación de validaciones estrictas con Pydantic v2 y reglas de detección de anomalías eléctricas/térmicas.
-* **Aseguramiento de Calidad (QA):** Creación de la suite de pruebas unitarias e integración (`tests/test_service.py` y `tests/test_api.py`) con `pytest` y configuración de análisis estático con `ruff`.
+* **Aseguramiento de Calidad (QA):** Creación de la suite de pruebas unitarias e integración (`tests/test_service.py` y `tests/test_api.py`) con `pytest` y "ejecuta la batería de pruebas intarias e integracion con cobertura usando `pyteste --cov`.
 * **Pipeline de Integración Continua:** Implementación del workflow `01-ci-integration.yml` para bloquear merges defectuosos.
 
 ### Álvaro Viladés Correa
 * **Contenedorización Optimizada (DevSecOps):** Diseño del `Dockerfile` multi-etapa (`python:3.12-slim`) reduciendo el tamaño final de la imagen y ejecutando el proceso bajo un usuario sin privilegios (`appuser`).
 * **Gestión de Configuración y Seguridad:** Estandarización de variables de entorno, `.dockerignore` y configuración de **Secrets y Variables** en GitHub Actions.
-* **Pipeline de Construcción y Registro:** Implementación de `02-cd-build-push.yml` con Docker Buildx, caché de capas y etiquetado automático (`latest` y `sha-<commit>`) hacia Docker Hub (`miguelplaceres-ma/ecopulse-api`).
+* **Pipeline de Construcción y Registro:** Implementación de `02-cd-build-push.yml` con Docker Buildx, caché de capas y etiquetado automático (`latest` y `sha-<commit>`) hacia Docker Hub (`mijua01/core-telemetry-api`).
 * **Pipeline de Despliegue Continuo:** Implementación de `03-cd-deploy-azure.yml` mediante disparador manual (`workflow_dispatch`) hacia Azure Container Apps.
 
 ---
 
 ## 3. Arquitectura de los Workflows CI/CD
 
-### 3.1. Pipeline de Integración (`01-ci-integration.yml`)
+### 3.1. Pipeline de Integración (`01-ci-pr-checks.yml`)
 * **Disparador:** `pull_request` hacia `main`.
 * **Fases:**
-  1. `quality-and-tests`: Instala dependencias, audita el código fuente con `ruff check` y ejecuta la batería de pruebas con `pytest -v`.
+  1. `quality-and-tests`: Instala dependencias, audita el código fuente con `pytest--cov` y ejecuta la batería de pruebas con `pytest -v`.
   2. `docker-build-verification`: Depende del éxito de los tests (`needs: quality-and-tests`) y ejecuta una compilación de prueba (`docker build`) para asegurar que el `Dockerfile` no presenta regresiones antes de aprobar el PR.
 
 ### 3.2. Pipeline de Construcción (`02-cd-build-push.yml`)
 * **Disparador:** `push` / merge en `main`.
 * **Fases:**
-  1. Autenticación segura en Docker Hub mediante `vars.DOCKERHUB_USERNAME` (`miguelplaceres-ma`) y `secrets.DOCKERHUB_TOKEN`.
+  1. Autenticación segura en Docker Hub mediante `vars.DOCKERHUB_USERNAME` (`mijua01) y `secrets.DOCKERHUB_TOKEN`.
   2. Extracción de metadatos con `docker/metadata-action@v5` generando etiquetas trazables por SHA de commit y `latest`.
   3. Compilación y publicación en Docker Hub aprovechando caché de GitHub Actions (`type=gha`).
 
