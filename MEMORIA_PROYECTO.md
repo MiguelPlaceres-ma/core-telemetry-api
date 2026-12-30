@@ -6,7 +6,7 @@
   * Miguel Jose Placeres Malave
   * Álvaro Viladés Correa
 * **Repositorio GitHub:** `[https://github.com/MiguelPlaceres-ma/core-telemetry-api]` *(Colaborador `josecagc@gmail.com` añadido)*
-* **Registro Docker Hub:** `https://docker.com`
+* **Registro Docker Hub:** `[https://docker.com/r/mijua01/core-telemetry-api]`
 * **Instancia Desplegada (Azure Container Apps):** `[ca-devops-grupo-8]`
 
 ---
@@ -25,7 +25,7 @@ El proyecto se estructuró siguiendo una estrategia de **GitHub Flow** con rama 
 * **Diseño de la Arquitectura de Software:** Separación de responsabilidades en capas (`config.py`, `models.py`, `service.py`, `main.py`).
 * **Desarrollo de Lógica de Negocio y Contratos:** Implementación de validaciones estrictas con Pydantic v2 y reglas de detección de anomalías eléctricas/térmicas.
 * **Aseguramiento de Calidad (QA):** Creación de la suite de pruebas unitarias e integración (`tests/test_service.py` y `tests/test_api.py`) con `pytest` y "ejecuta la batería de pruebas intarias e integracion con cobertura usando `pyteste --cov`.
-* **Pipeline de Integración Continua:** Implementación del workflow `01-ci-integration.yml` para bloquear merges defectuosos.
+* **Pipeline de Integración Continua:** Implementación del workflow `01-ci-pr-checks.yml` para bloquear merges defectuosos.
 
 ### Álvaro Viladés Correa
 * **Contenedorización Optimizada (DevSecOps):** Diseño del `Dockerfile` multi-etapa (`python:3.12-slim`) reduciendo el tamaño final de la imagen y ejecutando el proceso bajo un usuario sin privilegios (`appuser`).
@@ -46,7 +46,7 @@ El proyecto se estructuró siguiendo una estrategia de **GitHub Flow** con rama 
 ### 3.2. Pipeline de Construcción (`02-cd-build-push.yml`)
 * **Disparador:** `push` / merge en `main`.
 * **Fases:**
-  1. Autenticación segura en Docker Hub mediante `vars.DOCKERHUB_USERNAME` (`mijua01) y `secrets.DOCKERHUB_TOKEN`.
+  1. Autenticación segura en Docker Hub mediante `vars.DOCKERHUB_USERNAME` `(mijua01)` y `secrets.DOCKERHUB_TOKEN`.
   2. Extracción de metadatos con `docker/metadata-action@v5` generando etiquetas trazables por SHA de commit y `latest`.
   3. Compilación y publicación en Docker Hub aprovechando caché de GitHub Actions (`type=gha`).
 
