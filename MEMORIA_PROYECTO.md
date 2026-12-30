@@ -1,9 +1,3 @@
----
-
-### 2. Archivo `MEMORIA_PROYECTO.md`
-Reemplaza todo el contenido de tu `MEMORIA_PROYECTO.md` con este código:
-
-```markdown
 # 📘 Memoria Técnica — Proyecto Final: Introducción a DevOps
 
 * **Máster / Programa:** PontIA.tech
@@ -11,9 +5,9 @@ Reemplaza todo el contenido de tu `MEMORIA_PROYECTO.md` con este código:
 * **Autores:**
   * Miguel Jose Placeres Malave
   * Álvaro Viladés Correa
-* **Repositorio GitHub:** `[PEGAR_AQUI_URL_GITHUB]` *(Colaborador `josecagc@gmail.com` añadido)*
+* **Repositorio GitHub:** `[https://github.com/MiguelPlaceres-ma/core-telemetry-api]` *(Colaborador `josecagc@gmail.com` añadido)*
 * **Registro Docker Hub:** `https://docker.com`
-* **Instancia Desplegada (Azure Container Apps):** `[PEGAR_AQUI_URL_AZURE]`
+* **Instancia Desplegada (Azure Container Apps):** `[ca-devops-grupo-8]`
 
 ---
 
