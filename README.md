@@ -58,8 +58,8 @@ Microservicio RESTful desarrollado en **Python 3.12 + FastAPI** diseñado para l
 
 | Tipo | Nombre | Valor / Descripción |
 | :--- | :--- | :--- |
-| **Variable** | `DOCKERHUB_USERNAME` | `miguelplaceres-ma` |
-| **Variable** | `DOCKERHUB_REPO` | `ecopulse-api` |
+| **Variable** | `DOCKERHUB_USERNAME` | `mijua01` |
+| **Variable** | `DOCKERHUB_REPO` | `core-telemetry-api` |
 | **Variable** | `AZURE_RESOURCE_GROUP` | Grupo de recursos asignado en Azure |
 | **Variable** | `AZURE_CONTAINER_APP_NAME` | Nombre de la instancia Container App asignada |
 | **Secret** | `DOCKERHUB_TOKEN` | Token de acceso personal (PAT) de Docker Hub |
