@@ -12,4 +12,4 @@ Durante el desarrollo e integración de los flujos CI/CD nos enfrentamos a los s
 
 3. **Protección de la rama `main` frente a código roto**:
    * *Problema*: Necesitábamos garantizar que ningún Pull Request se fusionara sin pasar los tests ni validar el `Dockerfile`.
-   * *Solución*: Configuramos el workflow `01-ci-integration.yml` con el evento `pull_request` apuntando a `main` y activamos *Branch Protection Rules* exigiendo el estado en verde de los jobs `quality-and-tests` y `docker-build-verification`.
+   * *Solución*: Configuramos el workflow `01-ci-pr-checks.yml` con el evento `pull_request` apuntando a `main` y activamos *Branch Protection Rules* exigiendo el estado en verde de los jobs `quality-and-tests` y `docker-build-verification`.

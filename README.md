@@ -3,7 +3,7 @@
 Microservicio RESTful desarrollado en **Python 3.12 + FastAPI** diseñado para la ingestión, validación y evaluación de eficiencia energética de sensores industriales IoT, automatizado mediante flujos completos de **CI/CD con GitHub Actions, Docker Hub y Azure Container Apps**.
 
 ## 👥 Integrantes del Equipo
-* **Miguel Jose Placeres Malave** — Diseño de arquitectura de la API, motor de reglas de negocio (`service.py`), suite de pruebas automatizadas (`pytest`), análisis estático (`ruff`) y Pipeline de Integración (`01-ci-integration.yml`).
+* **Miguel Jose Placeres Malave** — Diseño de arquitectura de la API, motor de reglas de negocio (`service.py`), suite de pruebas automatizadas (`pytest`), ejecuta la batería de pruebas unitarias e integracion con cobertura usando (`pytest --cov`) y Pipeline de Integración (`01-ci-pr-check.yml`).
 * **Álvaro Viladés Correa** — Contenedorización multi-stage segura (`Dockerfile`), gestión de secretos/variables en GitHub, Pipeline de Construcción y Publicación en Docker Hub (`02-cd-build-push.yml`) y Pipeline de Despliegue en Azure Container Apps (`03-cd-deploy-azure.yml`).
 
 ---
@@ -12,7 +12,7 @@ Microservicio RESTful desarrollado en **Python 3.12 + FastAPI** diseñado para l
 
 ```text
 ├── .github/workflows/       # Automatización CI/CD (Integración, Build y Despliegue)
-│   ├── 01-ci-integration.yml
+│   ├── 01-ci-pr-checks.yml
 │   ├── 02-cd-build-push.yml
 │   └── 03-cd-deploy-azure.yml
 ├── app/                     # Código fuente del microservicio
@@ -38,13 +38,13 @@ Microservicio RESTful desarrollado en **Python 3.12 + FastAPI** diseñado para l
 ## ⚙️ Funcionamiento de los Pipelines (CI/CD)
 
 1. **`01 - CI Integration & Docker Build Check` (`pull_request` -> `main`)**:
-   * Ejecuta análisis estático de código y estilo con `ruff`.
+   * ejecuta la batería de pruebas unitarias e integracion con cobertura usando `pytest --cov`.
    * Lanza la batería de pruebas unitarias e integración con `pytest`.
    * Verifica que la imagen Docker compila sin errores antes de permitir el merge a `main`.
 2. **`02 - CD Build & Push to Docker Hub` (`push` -> `main`)**:
    * Construye la imagen optimizada usando Docker Buildx y caché de GitHub Actions.
    * Etiqueta la imagen con `latest` y el hash corto del commit (`sha-<commit>`).
-   * Publica la imagen en el repositorio público de Docker Hub: `miguelplaceres-ma/ecopulse-api`.
+   * Publica la imagen en el repositorio público de Docker Hub: `mijua01/core-telemetry-api`.
 3. **03 - CD Manual Deploy to Azure Container Apps** (`workflow_dispatch`):
    * **Disparador:** Exclusivamente manual (`workflow_dispatch`) ejecutado sobre el entorno `env`.
    * **Fases** (siguiendo el estándar de Azure CLI):
